@@ -38,9 +38,13 @@ def test_average_word_length():
 
 
 def test_average_word_length_empty():
-    # This currently raises ZeroDivisionError — known issue
-    with pytest.raises(ZeroDivisionError):
-        average_word_length("")
+    # Fixed: now returns 0.0 instead of raising ZeroDivisionError
+    assert average_word_length("") == 0.0
+
+
+def test_average_word_length_none():
+    # Fixed: now handles None input and returns 0.0
+    assert average_word_length(None) == 0.0
 
 
 def test_most_common_word():
