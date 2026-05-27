@@ -24,8 +24,15 @@ def count_chars(text: str, include_spaces: bool = True) -> int:
 
 
 def average_word_length(text: str) -> float:
-    """Return the average length of words in text."""
+    """Return the average length of words in text.
+    
+    Returns 0.0 if text is None or contains no words.
+    """
+    if text is None:
+        return 0.0
     words = text.split()
+    if len(words) == 0:
+        return 0.0
     return sum(len(w) for w in words) / len(words)
 
 
